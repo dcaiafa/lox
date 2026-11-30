@@ -5,6 +5,7 @@ import (
 	gotoken "go/token"
 	"os"
 	"path/filepath"
+	"strings"
 )
 
 func (c *context) PreParseGo() bool {
@@ -14,10 +15,14 @@ func (c *context) PreParseGo() bool {
 		return false
 	}
 
+	// Find any non-generated, non-test Go source to determine the package name.
+	// Test files are ignored because they may belong to an external test
+	// package (e.g. "foo_test").
 	var oneSourceName string
 	for _, dirEntry := range dirEntries {
 		if !dirEntry.IsDir() &&
 			filepath.Ext(dirEntry.Name()) == ".go" &&
+			!strings.HasSuffix(dirEntry.Name(), "_test.go") &&
 			dirEntry.Name() != lexerGenGo &&
 			dirEntry.Name() != parserGenGo {
 			oneSourceName = filepath.Join(c.Dir, dirEntry.Name())
