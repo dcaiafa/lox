@@ -902,14 +902,14 @@ Input:
 10 "foo
 
 Output:
-expr:1:4: unexpected character '�'
+expr:1:4: unexpected end of input
 Errors occurred.
 
 Input:
 10 "
 
 Output:
-expr:1:4: unexpected character '�'
+expr:1:4: unexpected end of input
 Errors occurred.
 
 Input:
