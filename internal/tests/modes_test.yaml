@@ -166,3 +166,12 @@ tests:
 
       - |
         `there are {3+2} apples ` + "in the basket"
+
+  - name: eof
+    inputs:
+      - |-
+        10 "foo
+      - |-
+        10 "
+      - |-
+        10 "foo" 20
