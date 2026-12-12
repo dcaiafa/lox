@@ -69,6 +69,11 @@ type _LexerStateMachine struct {
 	state     int
 	mode      []uint32
 	modeStack _Stack[[]uint32]
+
+	// accum is set while fragments have been matched but not yet accepted or
+	// discarded. Reaching the end of the input then means that the token they
+	// started is incomplete.
+	accum bool
 }
 
 func (l *_LexerStateMachine) PushRune(r rune) int {
@@ -143,17 +148,20 @@ func (l *_LexerStateMachine) PushRune(r rune) int {
 		case 3: // Accept
 			l.token = int(mode[i+1])
 			l.state = 0
+			l.accum = false
 			return _lexerAccept
 		case 4: // Discard
 			l.state = 0
+			l.accum = false
 			return _lexerDiscard
 		case 5: // Accum
 			l.state = 0
+			l.accum = true
 			return _lexerTryAgain
 		}
 	}
 
-	if l.state == 0 && r == -1 {
+	if l.state == 0 && !l.accum && r == -1 {
 		return _lexerEOF
 	}
 
@@ -163,6 +171,7 @@ func (l *_LexerStateMachine) PushRune(r rune) int {
 func (l *_LexerStateMachine) Reset() {
 	l.mode = nil
 	l.state = 0
+	l.accum = false
 }
 
 func (l *_LexerStateMachine) Token() int {
