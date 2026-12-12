@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/CloudyKit/jet/v6 v6.3.3
-	github.com/dcaiafa/loxlex v0.5.0
+	github.com/dcaiafa/loxlex v0.6.0
 	github.com/google/go-cmp v0.7.0
 	github.com/spf13/pflag v1.1.0
 	golang.org/x/tools v0.53.0
